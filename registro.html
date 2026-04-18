@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - MICRON EYE</title>
+
+    <style>
+        :root {
+            --primary: #0b3d91;
+            --secondary: #1f6feb;
+            --bg-light: #f4f8fc;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e6efff 0%, #f4f8fc 40%, #eaf3ff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 5%;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        /* CONTENEDOR */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* CARD (FORMULARIO) */
+        .form-box {
+            background: white;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .form-box:hover { transform: translateY(-5px); }
+
+        .form-box h2 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .form-box p {
+            font-size: 15px;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        /* GRUPO DE INPUTS */
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+        }
+
+        /* Para que los inputs de abajo ocupen todo el ancho */
+        .full-width { grid-column: span 2; }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 2px solid #eee;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--secondary);
+            background-color: #f9fbff;
+        }
+
+        /* BOTON */
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(31, 111, 235, 0.3);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 8px 20px rgba(31, 111, 235, 0.4);
+        }
+
+        button:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
+
+        /* BOTON REGRESAR */
+        .back-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { background: #051a3d; transform: scale(1.05); }
+
+        @media (max-width: 500px) {
+            .input-group { grid-template-columns: 1fr; }
+            .input-group > * { grid-column: span 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    MICRON EYE
+</header>
+
+<div class="container">
+    <div class="form-box">
+        <h2>Crear Cuenta</h2>
+        <p>Únete a la nueva era de inspección industrial</p>
+
+        <div class="input-group">
+            <input type="text" placeholder="Nombre de la empresa" id="nombre_empresa" class="full-width">
+            <input type="text" placeholder="Dirección" id="direccion">
+            <input type="tel" placeholder="Teléfono" id="telefono">
+            <input type="email" placeholder="Correo electrónico" id="email" class="full-width">
+            <input type="password" placeholder="Contraseña" id="pass">
+            <input type="password" placeholder="Confirmar contraseña" id="confirmPass">
+        </div>
+
+        <button id="btnRegistrar">Registrar Empresa</button>
+        
+        <p style="margin-top: 20px; font-size: 13px;">
+            ¿Ya tienes cuenta? <a href="login.html" style="color: var(--secondary); text-decoration: none; font-weight: bold;">Inicia sesión</a>
+        </p>
+    </div>
+</div>
+
+<a href="inicio.html" class="back-btn">← Regresar</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const SUPABASE_URL = "https://gobpacvckzgrdvpfgeoq.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvYnBhY3Zja3pncmR2cGZnZW9xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwOTIyNTUsImV4cCI6MjA5MTY2ODI1NX0.YVZww7xGGR4jUzdEO3tWgyjhRWlDCCpelDEJJ29Pdn0"; 
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const btnRegistrar = document.getElementById('btnRegistrar');
+
+    btnRegistrar.addEventListener('click', async () => {
+        // Obtenemos valores por ID para mayor precisión
+        const empresa = document.getElementById('nombre_empresa').value;
+        const direccion = document.getElementById('direccion').value;
+        const telefono = document.getElementById('telefono').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('pass').value;
+        const confirmPass = document.getElementById('confirmPass').value;
+
+        // Validaciones
+        if (password !== confirmPass) {
+            alert("Las contraseñas no coinciden");
+            return;
+        }
+
+        if (!email || !password || !empresa) {
+            alert("Por favor llena los campos obligatorios: Empresa, Email y Contraseña");
+            return;
+        }
+
+        btnRegistrar.innerText = "Procesando...";
+        btnRegistrar.disabled = true;
+
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    nombre_empresa: empresa,
+                    direccion: direccion,
+                    telefono: telefono
+                }
+            }
+        });
+
+        if (error) {
+            alert("Error al registrar: " + error.message);
+            btnRegistrar.innerText = "Registrar Empresa";
+            btnRegistrar.disabled = false;
+        } else {
+            alert("¡Registro exitoso! Si no puedes loguearte de inmediato, verifica tu correo (o revisa la configuración de Auth en Supabase).");
+            window.location.href = "login.html";
+        }
+    });
+</script>
+</body>
+</html>

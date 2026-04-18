@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MICRON EYE - Visión por Computadora</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        :root {
+            --primary: #0b3d91;
+            --secondary: #1f6feb;
+            --accent: #e6efff;
+            --text-dark: #1a1a1a;
+            --bg-light: #f4f8fc;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e6efff 0%, #f4f8fc 40%, #eaf3ff 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER ACTUALIZADO */
+        header {
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background: rgba(11, 61, 145, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 45px;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #add8e6;
+        }
+
+        .btn-nav {
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .login-btn { background: white; color: var(--primary); }
+        .register-btn { background: var(--secondary); color: white; }
+        
+        .btn-nav:hover {
+            transform: translateY(-2px);
+        }
+
+        /* HERO MEJORADO */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+            padding: 0 10%;
+            background: linear-gradient(135deg, rgba(4, 13, 29, 0.582), rgba(255, 255, 255, 0.7)), url('port.jpeg') center/cover no-repeat;
+            color: white;
+            clip-path: ellipse(150% 100% at 50% 0%); /* Efecto curvo al fondo */
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 80px 10%;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: white;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            margin: 40px 10%;
+        }
+
+        .about img {
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        /* GRID SISTEMA */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .small-img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        /* VALORES */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .value-card {
+            background: var(--primary);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .value-card h3 { margin-top: 0; color: #add8e6; }
+
+        /* CONTACTO */
+        .contact-box {
+            background: var(--primary);
+            color: rgb(255, 255, 255);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #051a3d;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .hero-text h2 { font-size: 2rem; }
+            .hero { text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Micron Eye Logo">
+        <h1>MICRON EYE</h1>
+    </div>
+    <nav>
+        <a href="#about">Nosotros</a>
+        <a href="#mision">Misión</a>
+        <a href="#valores">Valores</a>
+        <a href="#contact">Contacto</a>
+        <a href="login.html" class="btn-nav login-btn">LOGIN</a>
+        <a href="registro.html" class="btn-nav register-btn">UNIRSE</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text" data-aos="fade-right">
+        <h2>Detección inteligente de defectos</h2>
+        <p>Optimización de procesos industriales mediante visión por computadora avanzada. Clasificación precisa y automática para la manufactura moderna.</p>
+        <a href="registro.html" class="btn-nav register-btn" style="display:inline-block; margin-top:20px; text-decoration:none;">Empezar ahora</a>
+    </div>
+</section>
+
+<section id="about" class="about" data-aos="fade-up">
+    <img src="facu.jpeg" width="300" height="300" alt="Equipo">
+    <div style="flex: 1; min-width: 300px;">
+        <h2>Quiénes somos</h2>
+        <p>Somos una empresa enfocada en soluciones industriales con visión por computadora. Ayudamos a optimizar procesos de calidad mediante tecnología avanzada, entrenando algoritmos capaces de discriminar piezas defectuosas en tiempo real.</p>
+    </div>
+</section>
+
+<section id="mision" class="grid-2">
+    <div class="card" data-aos="zoom-in">
+        <h2>Nuestra Misión</h2>
+        <p>Brindar soluciones tecnológicas de inspección automatizada basadas en visión por computadora que permitan a las pequeñas y medianas industrias optimizar sus procesos de control de calidad de manera accesible.</p>
+    </div>
+    <div style="text-align: center;" data-aos="fade-left">
+        <img src="mision.jpg" class="small-img" alt="Mision">
+    </div>
+</section>
+
+<section id="vision" class="grid-2">
+    <div style="text-align: center;" data-aos="fade-right">
+        <img src="vision.PNG" class="small-img" alt="Vision">
+    </div>
+    <div class="card" data-aos="zoom-in">
+        <h2>Nuestra Visión</h2>
+        <p>Ser la herramienta estándar de inspección automática que toda fábrica pueda usar y entender para garantizar producciones destacables a nivel global.</p>
+    </div>
+</section>
+
+<section id="valores">
+    <h2 class="section-title">Valores Corporativos</h2>
+    <div class="values-grid">
+        <div class="value-card" data-aos="flip-left"><h3>Respeto</h3><p>Entorno digno.</p></div>
+        <div class="value-card" data-aos="flip-left" data-aos-delay="100"><h3>Transparencia</h3><p>Honestidad total.</p></div>
+        <div class="value-card" data-aos="flip-left" data-aos-delay="200"><h3>Responsabilidad</h3><p>Impacto positivo.</p></div>
+        <div class="value-card" data-aos="flip-left" data-aos-delay="300"><h3>Innovación</h3><p>Adaptación continua.</p></div>
+    </div>
+</section>
+
+<section id="contact" data-aos="fade-up">
+    <div class="contact-box">
+        <p2>Contacto Directo</p2>
+        <p>📍 Av. de las Ciencias s/n, Juriquilla, Qro.</p>
+        <p>📧 microneyeGTI@gmail.com</p>
+        <p>📸 IG: @micron_eye</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 MICRON EYE - Todos los derechos reservados</p>
+</footer>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    
+    AOS.init({
+        duration: 1000,
+        once: true
+    });
+
+    // Suavizado de navegación
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            if(this.getAttribute('href').startsWith('#')) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
